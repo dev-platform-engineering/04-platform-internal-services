@@ -1,5 +1,6 @@
 # Local .terraform directories
 .terraform/
+.vscode/
 
 # .tfstate files
 *.tfstate
@@ -30,7 +31,7 @@ override.tf.json
 # !example_override.tf
 
 # Include tfplan files to ignore the plan output of command: terraform plan -out=tfplan
-# example: *tfplan*
+*tfplan*
 
 # Ignore CLI configuration files
 .terraformrc
@@ -42,3 +43,19 @@ terraform.rc
 # Optional: ignore plan files saved before destroying Terraform configuration
 # Uncomment the line below if you want to ignore planout files.
 # planout
+
+# SSH keys
+*.pem
+*.key
+*.crt
+id_rsa
+id_rsa.pub
+
+#ansible/roles/geerlingguy.postgresql/
+# Ignore all vault files anywhere in the inventory
+# *vault.yml
+# *vault.yaml
+# *.vault
+
+#PowerShell
+config*.ps1

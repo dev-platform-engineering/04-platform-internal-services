@@ -1,0 +1,18 @@
+vsphere_server   = "vcsa.corp"
+vsphere_user     = "esxi@corp"
+vsphere_password = "password"
+
+datacenter         = "DC"
+esxi_host          = "esxi.corp"
+resource_pool_name = "RP-InernalSerivces"
+
+
+datastores = {
+  system_R1 = "DS-LOCAL-R1-SYSTEM"
+  data1_R5  = "DS-LOCAL-R5-DATA"
+  data2_R10 = "DS-LOCAL-R10-DATA"
+}
+
+vm_folder_path              = "/DC/vm/TST/InternalServices"
+pg_v60_services             = "PG-V60-Services"
+external_services_portgroup = "PG-S13-ExternalService"

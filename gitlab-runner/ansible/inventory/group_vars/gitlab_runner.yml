@@ -1,0 +1,3 @@
+proxy_enabled: true
+common_upgrade_packages: true
+repo_use_internal_repos: true

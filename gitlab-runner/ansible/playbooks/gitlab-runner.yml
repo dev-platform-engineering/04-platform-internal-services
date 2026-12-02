@@ -1,6 +1,6 @@
 ---
 - name: Configure common system settings
-  hosts: all
+  hosts: gitlab_runner
   become: true
   roles:
     - role: common

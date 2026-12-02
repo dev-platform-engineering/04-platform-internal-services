@@ -53,9 +53,8 @@ id_rsa.pub
 
 #ansible/roles/geerlingguy.postgresql/
 # Ignore all vault files anywhere in the inventory
-# *vault.yml
-# *vault.yaml
-# *.vault
+*vault.yaml
+*.vault
 
 #PowerShell
 config*.ps1

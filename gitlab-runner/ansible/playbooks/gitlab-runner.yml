@@ -1,0 +1,10 @@
+---
+- name: Configure common system settings
+  hosts: all
+  become: true
+  roles:
+    - role: common
+      tags: common
+
+    - role: gitlab_runner
+      tags: gitlab_runner

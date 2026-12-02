@@ -1,0 +1,13 @@
+# Managed by Ansible
+
+{% for server in ntp_servers %}
+server {{ server }} iburst
+{% endfor %}
+
+driftfile {{ ntp_driftfile }}
+
+makestep 1.0 3
+rtcsync
+
+keyfile {{ ntp_keyfile }}
+leapsectz right/UTC

@@ -6,5 +6,5 @@
     - role: common
       tags: common
 
-    - role: gitlab_runner
-      tags: gitlab_runner
+    # - role: gitlab_runner
+    #   tags: gitlab_runner

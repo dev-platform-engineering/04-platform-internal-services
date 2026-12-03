@@ -9,7 +9,12 @@ common_packages:
   - curl
   - wget
   - ca-certificates
+  - gnupg
+  - apt-transport-https
   - tar
   - unzip
   - lsof
   - jq
+  - net-tools
+  - iputils
+  - tcpdump

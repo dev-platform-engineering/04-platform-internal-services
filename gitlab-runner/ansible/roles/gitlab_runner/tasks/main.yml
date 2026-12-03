@@ -4,3 +4,6 @@
 
 - name: Configure Docker repository
   ansible.builtin.import_tasks: docker-repository.yml
+
+- name: Install and configure Docker
+  ansible.builtin.import_tasks: docker.yml

@@ -70,8 +70,9 @@ gitlab_runner_docker_insecure_registries:
 gitlab_runner_repo_name: "gitlab-runner"
 gitlab_runner_repo_description: "GitLab Runner - Rocky Linux 9"
 gitlab_runner_repo_baseurl: "http://{{ repo_fqdn }}:8081/repository/gitlab-runner-el9/"
+gitlab_runner_repo_gpgcheck: true
+gitlab_runner_repo_gpgkey: "file:///etc/pki/rpm-gpg/RPM-GPG-KEY-gitlab-runner"
 
 # GitLab Runner RPM signing key
 gitlab_runner_gpgkey_url: "http://{{ repo_fqdn }}:8081/repository/gitlab-gpg-key/runner/49F16C5CC3A0F81F.pub.gpg"
 gitlab_runner_gpgkey_path: "/etc/pki/rpm-gpg/RPM-GPG-KEY-gitlab-runner"
-gitlab_runner_gpgcheck: true

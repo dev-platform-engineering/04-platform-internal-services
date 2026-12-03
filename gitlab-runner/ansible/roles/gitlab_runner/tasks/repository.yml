@@ -1,0 +1,8 @@
+---
+- name: Configure GitLab Runner DNF repository
+  ansible.builtin.yum_repository:
+    name: "{{ gitlab_runner_repo_name }}"
+    description: "{{ gitlab_runner_repo_description }}"
+    baseurl: "{{ gitlab_runner_repo_baseurl }}"
+    enabled: true
+    gpgcheck: "{{ gitlab_runner_repo_gpgcheck }}"

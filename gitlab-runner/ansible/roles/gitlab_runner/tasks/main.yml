@@ -10,3 +10,6 @@
 
 - name: Configure Docker daemon
   ansible.builtin.import_tasks: docker-config.yml
+
+- name: Configure GitLab Runner package repository
+  ansible.builtin.import_tasks: repository.yml

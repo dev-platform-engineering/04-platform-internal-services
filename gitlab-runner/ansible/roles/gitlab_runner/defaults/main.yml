@@ -71,3 +71,9 @@ gitlab_runner_docker_data_root: "/var/lib/docker"
 
 gitlab_runner_docker_insecure_registries:
   - "repo-01.infra.platform.internal:8082"
+
+# GitLab Runner package repository
+gitlab_runner_repo_name: "gitlab-runner"
+gitlab_runner_repo_description: "GitLab Runner - Rocky Linux 9"
+gitlab_runner_repo_baseurl: "http://{{ repo_fqdn }}:8081/repository/gitlab-runner-el9/"
+gitlab_runner_repo_gpgcheck: false

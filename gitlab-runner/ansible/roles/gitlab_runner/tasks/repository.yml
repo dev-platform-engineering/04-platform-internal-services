@@ -6,3 +6,5 @@
     baseurl: "{{ gitlab_runner_repo_baseurl }}"
     enabled: true
     gpgcheck: "{{ gitlab_runner_repo_gpgcheck }}"
+    gpgkey: "{{ gitlab_runner_repo_gpgkey }}"
+  

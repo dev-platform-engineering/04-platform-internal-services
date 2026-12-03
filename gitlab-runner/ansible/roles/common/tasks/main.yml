@@ -14,9 +14,21 @@
   include_tasks: repo.yml
   when: repo_use_internal_repos | default(false) | bool
 
-- name: Configure proxy
-  include_tasks: proxy.yml
-  when: proxy_enabled | default(false) | bool
+- name: Configure proxy environment
+  ansible.builtin.include_tasks: proxy-environment.yml
+  when: proxy_environment_enabled | bool
+
+- name: Configure APT proxy
+  ansible.builtin.include_tasks: proxy-debian.yml
+  when:
+    - apt_proxy_enabled | bool
+    - ansible_os_family == "Debian"
+
+- name: Configure DNF proxy
+  ansible.builtin.include_tasks: proxy-redhat.yml
+  when:
+    - dnf_proxy_enabled | bool
+    - ansible_os_family == "RedHat"
 
 - name: Upgrade OS
   ansible.builtin.include_tasks:

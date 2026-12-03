@@ -5,7 +5,6 @@ domain_global_infra: "infra.{{ domain_root }}"
 
 # Use internal Nexus repositories for this host
 repo_use_internal_repos: false
-
 common_upgrade_packages: false
 
 timezone: Europe/Kyiv
@@ -21,7 +20,16 @@ dns_servers:
 ntp_servers:
   - 10.50.60.56
 
+# Proxy configuration
 proxy_enabled: false
+
+proxy_environment_enabled: false
+apt_proxy_enabled: false
+dnf_proxy_enabled: false
+
+# Application-specific proxy settings
+gitlab_runner_proxy_enabled: true
+docker_proxy_enabled: false
 
 inet_proxy:
   http_proxy: http://10.50.60.59:5555

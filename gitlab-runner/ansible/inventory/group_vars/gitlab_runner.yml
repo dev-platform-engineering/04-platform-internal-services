@@ -1,2 +1,18 @@
 common_upgrade_packages: true
 repo_use_internal_repos: true
+
+proxy_environment_enabled: false
+apt_proxy_enabled: false
+dnf_proxy_enabled: false
+
+gitlab_runner_proxy_enabled: true
+docker_proxy_enabled: false
+
+proxy_url: "http://10.50.60.59:5555"
+
+# proxy_no_proxy:
+#   - localhost
+#   - 127.0.0.1
+#   - 10.50.60.0/24
+#   - .platform.internal
+#   - repo-01.infra.platform.internal

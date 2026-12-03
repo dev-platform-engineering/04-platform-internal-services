@@ -1,8 +1,28 @@
+# ---
+# - name: Configure DNF proxy
+#   ansible.builtin.template:
+#     src: dnf.conf.j2
+#     dest: /etc/dnf/dnf.conf
+#     owner: root
+#     group: root
+#     mode: "0644"
+
 ---
 - name: Configure DNF proxy
-  ansible.builtin.template:
-    src: dnf.conf.j2
-    dest: /etc/dnf/dnf.conf
+  ansible.builtin.lineinfile:
+    path: /etc/dnf/dnf.conf
+    regexp: '^proxy='
+    line: "proxy={{ inet_proxy.http_proxy }}"
+    insertafter: '^\[main\]'
+    create: true
     owner: root
     group: root
     mode: "0644"
+  when: dnf_proxy_enabled | bool
+
+- name: Remove DNF proxy
+  ansible.builtin.lineinfile:
+    path: /etc/dnf/dnf.conf
+    regexp: '^proxy='
+    state: absent
+  when: not (dnf_proxy_enabled | bool)

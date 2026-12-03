@@ -5,6 +5,7 @@ ntp_driftfile: /var/lib/chrony/drift
 ntp_keyfile: /etc/chrony.keys
 
 common_packages:
+  - bind-utils
   - vim
   - curl
   - wget
@@ -16,6 +17,4 @@ common_packages:
   - lsof
   - jq
   - net-tools
-  - bind-utils
-  - iputils
   - tcpdump

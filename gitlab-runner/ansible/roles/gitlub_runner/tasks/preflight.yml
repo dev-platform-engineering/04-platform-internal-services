@@ -1,0 +1,17 @@
+---
+- name: Verify supported operating system
+  ansible.builtin.assert:
+    that:
+      - ansible_os_family == "RedHat"
+      - ansible_distribution_major_version == "9"
+    fail_msg: >-
+      GitLab Runner role supports Rocky Linux 9 in this implementation.
+    success_msg: "Operating system is supported."
+
+- name: Verify required variables
+  ansible.builtin.assert:
+    that:
+      - gitlab_runner_url | length > 0
+      - gitlab_runner_executor == "docker"
+      - dns_servers | length > 0
+    fail_msg: "Required GitLab Runner variables are missing."

@@ -1,0 +1,37 @@
+---
+# GitLab Runner installation
+gitlab_runner_package_name: gitlab-runner
+gitlab_runner_package_state: present
+
+# GitLab connection
+gitlab_runner_url: "https://gitlab.com"
+
+# Runner identity
+gitlab_runner_name: "{{ inventory_hostname }}"
+gitlab_runner_tags:
+  - local
+
+gitlab_runner_executor: docker
+gitlab_runner_default_image: "alpine:3.21"
+
+# Docker executor
+gitlab_runner_docker_privileged: true
+gitlab_runner_docker_pull_policy: if-not-present
+
+# Runner service proxy
+gitlab_runner_proxy_enabled: true
+gitlab_runner_proxy_url: "{{ inet_proxy.http_proxy }}"
+
+gitlab_runner_no_proxy: "{{ inet_proxy.no_proxy }}"
+
+# Internal DNS
+gitlab_runner_dns_servers:
+  - "{{ dns_servers[0] }}"
+
+# Docker service
+docker_service_enabled: true
+docker_service_state: started
+
+# GitLab Runner service
+gitlab_runner_service_enabled: true
+gitlab_runner_service_state: started

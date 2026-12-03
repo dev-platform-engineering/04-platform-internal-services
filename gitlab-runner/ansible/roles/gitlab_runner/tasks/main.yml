@@ -13,3 +13,6 @@
 
 - name: Configure GitLab Runner package repository
   ansible.builtin.import_tasks: repository.yml
+
+- name: Install GitLab Runner
+  ansible.builtin.import_tasks: package.yml

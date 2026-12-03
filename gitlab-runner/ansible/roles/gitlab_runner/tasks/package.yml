@@ -19,8 +19,8 @@
     description: "{{ gitlab_runner_repo_description }}"
     baseurl: "{{ gitlab_runner_repo_baseurl }}"
     enabled: true
-    gpgcheck: "{{ gitlab_runner_gpgcheck }}"
-    gpgkey: "file://{{ gitlab_runner_gpgkey_path }}"
+    gpgcheck: "{{ gitlab_runner_repo_gpgcheck }}"
+    gpgkey: "{{ gitlab_runner_repo_gpgkey }}"
 
 - name: Install GitLab Runner
   ansible.builtin.dnf:

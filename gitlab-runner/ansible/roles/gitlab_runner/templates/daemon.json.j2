@@ -1,0 +1,5 @@
+{
+  "dns": {{ gitlab_runner_docker_dns | to_json }},
+  "data-root": {{ gitlab_runner_docker_data_root | to_json }},
+  "insecure-registries": {{ gitlab_runner_docker_insecure_registries | to_json }}
+}

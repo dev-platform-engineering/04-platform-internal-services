@@ -7,3 +7,6 @@
 
 - name: Install and configure Docker
   ansible.builtin.import_tasks: docker.yml
+
+- name: Configure Docker daemon
+  ansible.builtin.import_tasks: docker-config.yml

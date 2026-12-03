@@ -51,3 +51,23 @@ gitlab_runner_docker_packages:
   - containerd.io
   - docker-buildx-plugin
   - docker-compose-plugin
+
+# Docker daemon
+gitlab_runner_docker_dns:
+  - "10.50.60.53"
+
+gitlab_runner_docker_data_root: "/var/lib/docker"
+
+# Docker daemon proxy
+gitlab_runner_docker_proxy_enabled: false
+gitlab_runner_docker_proxy_url: "{{ inet_proxy.http_proxy }}"
+gitlab_runner_docker_no_proxy: "{{ inet_proxy.no_proxy }}"
+
+# Docker daemon configuration
+gitlab_runner_docker_dns:
+  - "10.50.60.53"
+
+gitlab_runner_docker_data_root: "/var/lib/docker"
+
+gitlab_runner_docker_insecure_registries:
+  - "repo-01.infra.platform.internal:8082"

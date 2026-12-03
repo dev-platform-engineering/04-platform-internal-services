@@ -16,5 +16,6 @@ common_packages:
   - lsof
   - jq
   - net-tools
+  - bind-utils
   - iputils
   - tcpdump

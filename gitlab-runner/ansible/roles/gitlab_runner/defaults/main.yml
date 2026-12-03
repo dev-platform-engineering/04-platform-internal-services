@@ -56,16 +56,10 @@ gitlab_runner_docker_packages:
 gitlab_runner_docker_dns:
   - "10.50.60.53"
 
-gitlab_runner_docker_data_root: "/var/lib/docker"
-
 # Docker daemon proxy
 gitlab_runner_docker_proxy_enabled: false
 gitlab_runner_docker_proxy_url: "{{ inet_proxy.http_proxy }}"
 gitlab_runner_docker_no_proxy: "{{ inet_proxy.no_proxy }}"
-
-# Docker daemon configuration
-gitlab_runner_docker_dns:
-  - "10.50.60.53"
 
 gitlab_runner_docker_data_root: "/var/lib/docker"
 
@@ -81,7 +75,3 @@ gitlab_runner_repo_baseurl: "http://{{ repo_fqdn }}:8081/repository/gitlab-runne
 gitlab_runner_gpgkey_url: "http://{{ repo_fqdn }}:8081/repository/gitlab-gpg-key/runner/49F16C5CC3A0F81F.pub.gpg"
 gitlab_runner_gpgkey_path: "/etc/pki/rpm-gpg/RPM-GPG-KEY-gitlab-runner"
 gitlab_runner_gpgcheck: true
-
-# Package installation
-gitlab_runner_package_name: "gitlab-runner"
-gitlab_runner_package_state: present

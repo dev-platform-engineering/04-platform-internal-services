@@ -9,8 +9,14 @@ common_packages:
   - curl
   - wget
   - bash-completion
+  - ca-certificates
   - tar
   - unzip
+  - lsof
+  - jq
+  - net-tools
+  - iputils
+  - tcpdump
   # - dnsutils
   # - net-tools
   # - arping

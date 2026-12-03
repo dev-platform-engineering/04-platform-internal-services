@@ -8,9 +8,9 @@ common_packages:
   - vim
   - curl
   - wget
+  - bash-completion
   - ca-certificates
-  - gnupg
-  - apt-transport-https
+  - gnupg2
   - tar
   - unzip
   - lsof

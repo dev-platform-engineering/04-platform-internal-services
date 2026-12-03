@@ -35,3 +35,11 @@ docker_service_state: started
 # GitLab Runner service
 gitlab_runner_service_enabled: true
 gitlab_runner_service_state: started
+
+# Docker CE repository
+gitlab_runner_docker_repo_name: docker-ce
+gitlab_runner_docker_repo_baseurl: >-
+  http://{{ repo_fqdn }}:8081/repository/docker-ce-rocky9/
+
+gitlab_runner_docker_repo_gpgkey: >-
+  file:///etc/pki/rpm-gpg/RPM-GPG-KEY-docker

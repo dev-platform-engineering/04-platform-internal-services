@@ -1,0 +1,12 @@
+---
+- name: Configure Docker CE DNF repository
+  ansible.builtin.yum_repository:
+    name: "{{ gitlab_runner_docker_repo_name }}"
+    description: Docker CE - Rocky Linux 9
+    baseurl: "{{ gitlab_runner_docker_repo_baseurl }}"
+    enabled: true
+    gpgcheck: true
+    gpgkey: >-
+      http://{{ repo_fqdn }}:8081/repository/docker-gpg-key/gpg
+    repo_gpgcheck: false
+    state: present

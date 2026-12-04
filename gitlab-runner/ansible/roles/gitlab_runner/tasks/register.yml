@@ -36,6 +36,13 @@
       - "{{ gitlab_runner_docker_dns | join(',') }}"
       - --docker-volumes
       - "{{ gitlab_runner_docker_volumes | join(',') }}"
+  environment:
+    HTTP_PROXY: "{{ gitlab_runner_proxy_url }}"
+    HTTPS_PROXY: "{{ gitlab_runner_proxy_url }}"
+    http_proxy: "{{ gitlab_runner_proxy_url }}"
+    https_proxy: "{{ gitlab_runner_proxy_url }}"
+    NO_PROXY: "{{ gitlab_runner_no_proxy }}"
+    no_proxy: "{{ gitlab_runner_no_proxy }}"
   loop: "{{ gitlab_runners }}"
   loop_control:
     label: "{{ item.name }}"
@@ -47,4 +54,4 @@
       | map(attribute='item.name')
       | list
     )
-  no_log: true
+  no_log: false

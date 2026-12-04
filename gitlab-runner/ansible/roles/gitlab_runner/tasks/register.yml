@@ -49,4 +49,4 @@
       | map(attribute='item.name')
       | list
     )
-  no_log: true
+  no_log: false

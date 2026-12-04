@@ -6,23 +6,25 @@ gitlab_runner_package_state: present
 # GitLab connection
 gitlab_runner_url: "https://gitlab.com"
 
-# Runner identity
-gitlab_runner_name: "{{ inventory_hostname }}"
-gitlab_runner_tags:
-  - local
-
-gitlab_runner_executor: docker
-gitlab_runner_default_image: "alpine:3.21"
-
-# Docker executor
-gitlab_runner_docker_privileged: true
-gitlab_runner_docker_pull_policy: if-not-present
+# Runner service
+gitlab_runner_service_enabled: true
+gitlab_runner_service_state: started
 
 # Runner service proxy
 gitlab_runner_proxy_enabled: true
 gitlab_runner_proxy_url: "{{ inet_proxy.http_proxy }}"
-
 gitlab_runner_no_proxy: "{{ inet_proxy.no_proxy }}"
+
+# GitLab Runner registration
+gitlab_runner_default_image: "alpine:3.21"
+gitlab_runner_executor: docker
+gitlab_runner_docker_pull_policy: if-not-present
+gitlab_runner_docker_privileged: false
+
+# Runner identity
+gitlab_runner_name: "{{ inventory_hostname }}"
+gitlab_runner_tags:
+  - local
 
 # Internal DNS
 gitlab_runner_dns_servers:
@@ -32,9 +34,22 @@ gitlab_runner_dns_servers:
 docker_service_enabled: true
 docker_service_state: started
 
-# GitLab Runner service
-gitlab_runner_service_enabled: true
-gitlab_runner_service_state: started
+gitlab_runner_docker_volumes:
+  - "/cache"
+
+# Runners sharing this VM
+gitlab_runners:
+  - name: "runner-general-01"
+    tags:
+      - general
+
+  - name: "runner-docker-01"
+    tags:
+      - docker
+
+  - name: "runner-deploy-01"
+    tags:
+      - deploy
 
 # Docker CE repository
 gitlab_runner_docker_repo_name: docker-ce

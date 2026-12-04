@@ -3,3 +3,12 @@
   ansible.builtin.systemd:
     name: docker
     state: restarted
+
+- name: Reload systemd
+  ansible.builtin.systemd:
+    daemon_reload: true
+
+- name: Restart GitLab Runner
+  ansible.builtin.systemd:
+    name: gitlab-runner
+    state: restarted

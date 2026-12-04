@@ -1,0 +1,30 @@
+
+---
+- name: Ensure GitLab Runner systemd override directory exists
+  ansible.builtin.file:
+    path: /etc/systemd/system/gitlab-runner.service.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Configure GitLab Runner service proxy
+  ansible.builtin.template:
+    src: proxy.conf.j2
+    dest: /etc/systemd/system/gitlab-runner.service.d/proxy.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - Reload systemd
+    - Restart GitLab Runner
+  when: gitlab_runner_proxy_enabled | bool
+
+- name: Remove GitLab Runner proxy configuration when disabled
+  ansible.builtin.file:
+    path: /etc/systemd/system/gitlab-runner.service.d/proxy.conf
+    state: absent
+  notify:
+    - Reload systemd
+    - Restart GitLab Runner
+  when: not (gitlab_runner_proxy_enabled | bool)

@@ -16,3 +16,15 @@
 
 - name: Install GitLab Runner
   ansible.builtin.import_tasks: package.yml
+
+- name: Configure GitLab Runner proxy
+  ansible.builtin.import_tasks: proxy.yml
+
+- name: Register GitLab Runners
+  ansible.builtin.import_tasks: register.yml
+
+- name: Ensure GitLab Runner service is enabled and started
+  ansible.builtin.systemd:
+    name: gitlab-runner
+    enabled: "{{ gitlab_runner_service_enabled }}"
+    state: "{{ gitlab_runner_service_state }}"

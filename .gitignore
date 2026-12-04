@@ -51,10 +51,22 @@ terraform.rc
 id_rsa
 id_rsa.pub
 
-#ansible/roles/geerlingguy.postgresql/
-# Ignore all vault files anywhere in the inventory
-*vault.yaml
-*.vault
+# ==========================================
+# Ansible Vault (Secrets & Passwords)
+# ==========================================
+
+# NEVER ignore encrypted Ansible Vault files.
+# They should be committed to Git.
+
+# Vault password files
+.vault_pass
+.vault_pass.txt
+*vault_pass*
+*vault-pass*
+
+# Decrypted temporary files
+*.vault.decrypted
+*.vault.tmp
 
 #PowerShell
 config*.ps1

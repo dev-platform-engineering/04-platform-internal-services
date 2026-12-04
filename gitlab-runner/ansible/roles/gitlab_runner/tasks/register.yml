@@ -1,0 +1,52 @@
+
+---
+- name: Check existing GitLab Runner registrations
+  ansible.builtin.command:
+    argv:
+      - grep
+      - -Fq
+      - 'name = "{{ item.name }}"'
+      - /etc/gitlab-runner/config.toml
+  loop: "{{ gitlab_runners }}"
+  loop_control:
+    label: "{{ item.name }}"
+  register: gitlab_runner_registration_checks
+  changed_when: false
+  failed_when: false
+
+- name: Register GitLab Runners
+  ansible.builtin.command:
+    argv:
+      - gitlab-runner
+      - register
+      - --non-interactive
+      - --url
+      - "{{ gitlab_runner_url }}"
+      - --token
+      - "{{ vault_gitlab_runner_tokens[item.name] }}"
+      - --executor
+      - "{{ gitlab_runner_executor }}"
+      - --name
+      - "{{ item.name }}"
+      - --tag-list
+      - "{{ item.tags | join(',') }}"
+      - --docker-image
+      - "{{ gitlab_runner_default_image }}"
+      - --docker-pull-policy
+      - "{{ gitlab_runner_docker_pull_policy }}"
+      - --docker-dns
+      - "{{ gitlab_runner_docker_dns | join(',') }}"
+      - --docker-volumes
+      - "{{ gitlab_runner_docker_volumes | join(',') }}"
+  loop: "{{ gitlab_runners }}"
+  loop_control:
+    label: "{{ item.name }}"
+  when: >-
+    item.name not in
+    (
+      gitlab_runner_registration_checks.results
+      | selectattr('rc', 'equalto', 0)
+      | map(attribute='item.name')
+      | list
+    )
+  no_log: true

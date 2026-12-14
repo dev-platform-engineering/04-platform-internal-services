@@ -84,6 +84,7 @@ gitlab_runner_docker_insecure_registries:
   - "repo-01.infra.platform.internal:8084"  # Quay proxy
   - "repo-01.infra.platform.internal:8085"  # GHCR proxy
   - "repo-01.infra.platform.internal:8086"  # Internal Docker hosted
+  - "repo-01.infra.platform.internal:8087"  # Internal mcr
 
 # GitLab Runner package repository
 gitlab_runner_repo_name: "gitlab-runner"

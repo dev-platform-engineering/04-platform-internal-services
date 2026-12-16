@@ -1,0 +1,11 @@
+
+---
+- name: Configure Docker privileged mode for each runner
+  ansible.builtin.replace:
+    path: /etc/gitlab-runner/config.toml
+    regexp: '(?ms)(^\[\[runners\]\](?:(?!^\[\[runners\]\]).)*?^\s*name\s*=\s*"{{ item.name }}"(?:(?!^\[\[runners\]\]).)*?^\s*privileged\s*=\s*)(true|false)'
+    replace: '\g<1>{{ item.privileged | bool | ternary("true", "false") }}'
+  loop: "{{ gitlab_runners }}"
+  loop_control:
+    label: "{{ item.name }}"
+  notify: Restart GitLab Runner

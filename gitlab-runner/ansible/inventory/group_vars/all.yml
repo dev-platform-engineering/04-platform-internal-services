@@ -40,6 +40,7 @@ inet_proxy:
     - .platform.internal
     - 192.168.0.0/16
     - 10.0.0.0/8
+    - docker
 
 domain_env_root: "{{ env_tier }}.{{ domain_root }}" # prod.platform.internal
 domain_infra: "infra.{{ domain_env_root }}" # infra.prod.platform.internal

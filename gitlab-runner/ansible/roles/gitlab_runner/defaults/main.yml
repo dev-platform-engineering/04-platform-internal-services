@@ -19,7 +19,16 @@ gitlab_runner_no_proxy: "{{ inet_proxy.no_proxy }}"
 gitlab_runner_default_image: "alpine:3.21"
 gitlab_runner_executor: docker
 gitlab_runner_docker_pull_policy: if-not-present
-gitlab_runner_docker_privileged: false
+#gitlab_runner_docker_privileged: true
+gitlab_runners:
+  - name: runner-general-01
+    privileged: true
+
+  - name: runner-docker-01
+    privileged: false
+
+  - name: runner-deploy-01
+    privileged: false
 
 # Runner identity
 gitlab_runner_name: "{{ inventory_hostname }}"

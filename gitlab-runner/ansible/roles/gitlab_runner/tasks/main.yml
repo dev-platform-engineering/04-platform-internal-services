@@ -23,6 +23,9 @@
 - name: Register GitLab Runners
   ansible.builtin.import_tasks: register.yml
 
+- name: Configure Docker privileged mode
+  ansible.builtin.import_tasks: docker-privileged.yml
+
 - name: Ensure GitLab Runner service is enabled and started
   ansible.builtin.systemd:
     name: gitlab-runner

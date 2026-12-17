@@ -47,7 +47,7 @@ gitlab_runners:
   - name: "runner-docker-01"
     tags:
       - docker
-    privileged: false
+    privileged: true
 
   - name: "runner-deploy-01"
     tags:
